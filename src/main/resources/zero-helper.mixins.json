@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "vy.zero_helper.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "EnderDragonPhaseManagerMixin",
+    "ExampleMixin",
+    "ServerStartMixin",
+    "EnderDragonMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+	}
+}

@@ -1,0 +1,20 @@
+accessWidener v2 named
+
+# Add access widener entries here
+# Example:
+# class net/minecraft/world/entity/boss/enderdragon/EnderDragon
+# field phaseManager Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhaseManager;
+#accessible field net/minecraft/world/entity/Entity stuckSpeedMultiplier Lnet/minecraft/world/phys/Vec3;
+accessible field net/minecraft/world/entity/boss/enderdragon/EnderDragon neck Lnet/minecraft/world/entity/boss/EnderDragonPart;
+accessible field net/minecraft/world/entity/boss/enderdragon/EnderDragon body Lnet/minecraft/world/entity/boss/EnderDragonPart;
+accessible field net/minecraft/world/entity/boss/enderdragon/EnderDragon tail1 Lnet/minecraft/world/entity/boss/EnderDragonPart;
+accessible field net/minecraft/world/entity/boss/enderdragon/EnderDragon tail2 Lnet/minecraft/world/entity/boss/EnderDragonPart;
+accessible field net/minecraft/world/entity/boss/enderdragon/EnderDragon tail3 Lnet/minecraft/world/entity/boss/EnderDragonPart;
+accessible field net/minecraft/world/entity/boss/enderdragon/EnderDragon wing1 Lnet/minecraft/world/entity/boss/EnderDragonPart;
+accessible field net/minecraft/world/entity/boss/enderdragon/EnderDragon wing2 Lnet/minecraft/world/entity/boss/EnderDragonPart;
+accessible field net/minecraft/world/entity/boss/enderdragon/phases/DragonHoldingPatternPhase clockwise Z
+accessible field net/minecraft/world/entity/boss/enderdragon/phases/DragonHoldingPatternPhase currentPath Lnet/minecraft/world/level/pathfinder/Path;
+accessible field net/minecraft/world/entity/boss/EnderDragonPart size Lnet/minecraft/world/entity/EntityDimensions;
+
+
+
