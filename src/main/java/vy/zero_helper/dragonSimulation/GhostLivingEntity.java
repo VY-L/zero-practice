@@ -17,6 +17,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
@@ -26,6 +27,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -35,7 +37,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-public class GhostLivingEntity extends GhostEntity{
+public abstract class GhostLivingEntity extends GhostEntity{
 //
 //    private static final UUID SPEED_MODIFIER_SPRINTING_UUID = UUID.fromString("662A6B8D-DA3E-4C1C-8813-96EA6097278D");
 //    private static final UUID SPEED_MODIFIER_SOUL_SPEED_UUID = UUID.fromString("87f46a96-686f-4796-b035-22e16ee9e038");
@@ -387,4 +389,13 @@ public class GhostLivingEntity extends GhostEntity{
 //            this.hurt(DamageSource.DROWN, 1.0F);
 //        }
     }
+    public ItemStack getMainHandItem() {
+        return this.getItemBySlot(EquipmentSlot.MAINHAND);
+    }
+    public abstract ItemStack getItemBySlot(EquipmentSlot equipmentSlot);
+    public boolean canStandOnFluid(Fluid fluid) {
+        return false;
+    }
+
+
 }

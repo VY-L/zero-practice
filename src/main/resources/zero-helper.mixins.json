@@ -3,10 +3,11 @@
   "package": "vy.zero_helper.mixin",
   "compatibilityLevel": "JAVA_8",
   "mixins": [
+    "EnderDragonMixin",
     "EnderDragonPhaseManagerMixin",
     "ExampleMixin",
-    "ServerStartMixin",
-    "EnderDragonMixin"
+    "ExplosionMixin",
+    "ServerStartMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -19,7 +19,7 @@ public class GhostDragonHoldingPatternPhase extends GhostDragonPhaseInstance{
     private Path currentPath;
     private Vec3 targetLocation;
     private boolean clockwise;
-
+    public boolean terminated;
     public GhostDragonHoldingPatternPhase(GhostDragon enderDragon, DragonHoldingPatternPhase phase) {
         super(enderDragon);
 //        DragonHoldingPatternPhase phase = enderDragon.getPhaseManager().getPhase(EnderDragonPhase.HOLDING_PATTERN);
@@ -36,6 +36,7 @@ public class GhostDragonHoldingPatternPhase extends GhostDragonPhaseInstance{
     }
     private void findNewTarget() {
         System.out.println("DRAGON FLIES, SIMULATION SHOULD END");
+        this.terminated = true;
     }
     public Vec3 getFlyTargetLocation() {
         return this.targetLocation;

@@ -64,7 +64,8 @@ public class GhostEntity {
 //    protected boolean onGround;
     public boolean horizontalCollision;
     public boolean verticalCollision;
-//    public boolean hurtMarked;
+
+    public boolean hurtMarked;
 //    protected Vec3 stuckSpeedMultiplier;
 //    public boolean removed;
 //    public float walkDistO;
@@ -114,7 +115,7 @@ public class GhostEntity {
 //    protected BlockPos portalEntranceBlock;
 //    protected Vec3 portalEntranceOffset;
 //    protected Direction portalEntranceForwards;
-//    private boolean invulnerable;
+    private boolean invulnerable;
 //    protected UUID uuid;
 //    protected String stringUUID;
 //    protected boolean glowing;
@@ -464,7 +465,34 @@ public class GhostEntity {
 
         this.baseTick();
     }
-    public Vec3 position() {
-        return this.position;
+    public Vec3 position() {return this.position;}
+    public boolean ignoreExplosion() {return false;}
+    public double distanceToSqr(Vec3 vec3) {
+        double d = this.getX() - vec3.x;
+        double e = this.getY() - vec3.y;
+        double f = this.getZ() - vec3.z;
+        return d * d + e * e + f * f;
+    }
+    public boolean hurt(DamageSource damageSource, float f) {
+        if (this.isInvulnerableTo(damageSource)) {
+            return false;
+        } else {
+            this.markHurt();
+            return false;
+        }
+    }
+    public boolean isInvulnerableTo(DamageSource damageSource) {
+        return this.invulnerable && damageSource != DamageSource.OUT_OF_WORLD && !damageSource.isCreativePlayer();
+    }
+    protected void markHurt() {
+        this.hurtMarked = true;
+    }
+
+    public boolean isDescending() {
+        return this.isShiftKeyDown();
+    }
+    public boolean isShiftKeyDown() {
+//        return this.getSharedFlag(1);
+        return false;
     }
 }

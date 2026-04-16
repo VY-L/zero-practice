@@ -6,10 +6,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.control.JumpControl;
 import net.minecraft.world.entity.ai.control.LookControl;
@@ -84,4 +81,16 @@ public class GhostMob extends GhostLivingEntity{
         super(mob);
     }
     public boolean isNoAi(){return false;}
+
+    @Override
+    public ItemStack getItemBySlot(EquipmentSlot equipmentSlot) {
+//        switch (equipmentSlot.getType()) {
+//            case HAND:
+//                return this.handItems.get(equipmentSlot.getIndex());
+//            case ARMOR:
+//                return this.armorItems.get(equipmentSlot.getIndex());
+//            default:
+                return ItemStack.EMPTY;
+//        }
+    }
 }

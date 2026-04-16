@@ -9,17 +9,18 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySelector;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.EntityDamageSource;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.boss.EnderDragonPart;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.enderdragon.phases.DragonHoldingPatternPhase;
 import net.minecraft.world.entity.boss.enderdragon.phases.DragonPhaseInstance;
+import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
 import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhaseManager;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -36,26 +37,29 @@ import org.jetbrains.annotations.Nullable;
 import vy.zero_helper.dragonSimulation.phases.GhostDragonPhaseInstance;
 import vy.zero_helper.dragonSimulation.phases.GhostDragonPhaseManager;
 
+import java.util.List;
+
 public class GhostDragon extends GhostMob {
     private static final Logger LOGGER = LogManager.getLogger();
     //    public static final EntityDataAccessor<Integer> DATA_PHASE;
 //    public int data_phase;
 //    private static final TargetingConditions CRYSTAL_DESTROY_TARGETING;
+    public int damage_counter = 0;
     public final double[][] positions;
     public GhostDragonPart head = new GhostDragonPart(this, "head", 1.0F, 1.0F);
     private GhostDragonPart[] subEntities;
-    private GhostDragonPart neck = new GhostDragonPart(this, "neck", 3.0F, 3.0F);
-    private GhostDragonPart body = new GhostDragonPart(this, "body", 5.0F, 3.0F);
-    private GhostDragonPart tail1 = new GhostDragonPart(this, "tail", 2.0F, 2.0F);
-    private GhostDragonPart tail2 = new GhostDragonPart(this, "tail", 2.0F, 2.0F);
-    private GhostDragonPart tail3 = new GhostDragonPart(this, "tail", 2.0F, 2.0F);
-    private GhostDragonPart wing1 = new GhostDragonPart(this, "wing", 4.0F, 2.0F);
-    private GhostDragonPart wing2 = new GhostDragonPart(this, "wing", 4.0F, 2.0F);
+    GhostDragonPart neck = new GhostDragonPart(this, "neck", 3.0F, 3.0F);
+    GhostDragonPart body = new GhostDragonPart(this, "body", 5.0F, 3.0F);
+    GhostDragonPart tail1 = new GhostDragonPart(this, "tail", 2.0F, 2.0F);
+    GhostDragonPart tail2 = new GhostDragonPart(this, "tail", 2.0F, 2.0F);
+    GhostDragonPart tail3 = new GhostDragonPart(this, "tail", 2.0F, 2.0F);
+    GhostDragonPart wing1 = new GhostDragonPart(this, "wing", 4.0F, 2.0F);
+    GhostDragonPart wing2 = new GhostDragonPart(this, "wing", 4.0F, 2.0F);
     //    @Nullable
 //    public EndCrystal nearestCrystal;
 //    @Nullable
 //    private final EndDragonFight dragonFight;
-    private GhostDragonPhaseManager phaseManager;
+    public GhostDragonPhaseManager phaseManager;
     public int posPointer = -1;
     public float oFlapTime;
     public float flapTime;
@@ -323,7 +327,7 @@ public class GhostDragon extends GhostMob {
         return (float)Mth.wrapDegrees(d);
     }
 
-    private boolean checkWalls(AABB aABB) {
+    boolean checkWalls(AABB aABB) {
         int i = Mth.floor(aABB.minX);
         int j = Mth.floor(aABB.minY);
         int k = Mth.floor(aABB.minZ);
@@ -357,5 +361,61 @@ public class GhostDragon extends GhostMob {
 //        }
 
         return bl;
+    }
+//    private void hurt(List<Entity> list) {
+//        for(Entity entity : list) {
+//            if (entity instanceof LivingEntity) {
+//                entity.hurt(DamageSource.mobAttack(this), 10.0F);
+//                this.doEnchantDamageEffects(this, entity);
+//            }
+//        }
+//
+//    }
+
+    public boolean hurt(GhostDragonPart enderDragonPart, DamageSource damageSource, float f) {
+        if (false) {
+//        if (this.phaseManager.getCurrentPhase().getPhase() == EnderDragonPhase.DYING) {
+            return false;
+        } else {
+            f = this.phaseManager.getCurrentPhase().onHurt(damageSource, f);
+            if (enderDragonPart != this.head) {
+                f = f / 4.0F + Math.min(f, 1.0F);
+            }
+
+            if (f < 0.01F) {
+                return false;
+            } else {
+                if (damageSource.getEntity() instanceof Player || damageSource.isExplosion()) {
+                    float g = this.getHealth();
+                    this.reallyHurt(damageSource, f);
+//                    if (this.isDeadOrDying() && !this.phaseManager.getCurrentPhase().isSitting()) {
+//                        this.setHealth(1.0F);
+//                        this.phaseManager.setPhase(EnderDragonPhase.DYING);
+//                    }
+
+//                    if (this.phaseManager.getCurrentPhase().isSitting()) {
+//                        this.sittingDamageReceived = (int)((float)this.sittingDamageReceived + (g - this.getHealth()));
+//                        if ((float)this.sittingDamageReceived > 0.25F * this.getMaxHealth()) {
+//                            this.sittingDamageReceived = 0;
+//                            this.phaseManager.setPhase(EnderDragonPhase.TAKEOFF);
+//                        }
+//                    }
+                }
+
+                return true;
+            }
+        }
+    }
+
+    public boolean hurt(DamageSource damageSource, float f) {
+        if (damageSource instanceof EntityDamageSource && ((EntityDamageSource)damageSource).isThorns()) {
+            this.hurt(this.body, damageSource, f);
+        }
+
+        return false;
+    }
+    protected boolean reallyHurt(DamageSource damageSource, float f) {
+        damage_counter += f;
+        return super.hurt(damageSource, f);
     }
 }

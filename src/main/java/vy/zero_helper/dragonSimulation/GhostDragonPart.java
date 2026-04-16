@@ -43,9 +43,9 @@ public class GhostDragonPart extends GhostEntity{
 //        return true;
 //    }
 //
-//    public boolean hurt(DamageSource damageSource, float f) {
-//        return this.isInvulnerableTo(damageSource) ? false : this.parentMob.hurt(this, damageSource, f);
-//    }
+    public boolean hurt(DamageSource damageSource, float f) {
+        return this.isInvulnerableTo(damageSource) ? false : this.parentMob.hurt(this, damageSource, f);
+    }
 //
 //    public boolean is(Entity entity) {
 //        return this == entity || this.parentMob == entity;

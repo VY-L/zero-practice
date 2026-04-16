@@ -2,8 +2,10 @@ package vy.zero_helper;
 
 import net.fabricmc.api.ModInitializer;
 
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.core.config.Configurator;
 import vy.zero_helper.commands.CommandManager;
 import vy.zero_helper.dragonSimulation.DragonSimulation;
 
@@ -19,6 +21,7 @@ public class ZeroHelper implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		Configurator.setLevel("your.mod.package", Level.DEBUG);
 		// This code runs as soon as Minecraft is in a mod-load-ready state.
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
