@@ -205,7 +205,7 @@ public abstract class GhostLivingEntity extends GhostEntity{
 //                this.stopSleeping();
 //            }
 //        }
-        System.out.println("tick");
+//        System.out.println("tick");
         this.aiStep();
 //        double d = this.getX() - this.xo;
 //        double e = this.getZ() - this.zo;

@@ -3,6 +3,7 @@
   "package": "vy.zero_helper.mixin",
   "compatibilityLevel": "JAVA_8",
   "mixins": [
+    "BedBlockMixin",
     "EnderDragonMixin",
     "EnderDragonPhaseManagerMixin",
     "ExampleMixin",

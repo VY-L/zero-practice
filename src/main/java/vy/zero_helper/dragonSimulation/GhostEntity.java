@@ -259,7 +259,7 @@ public class GhostEntity {
 
     public void move(MoverType moverType, Vec3 vec3) {
         if (this.noPhysics) {
-            System.out.println("no physics");
+//            System.out.println("no physics");
             this.setBoundingBox(this.getBoundingBox().move(vec3));
             this.setLocationFromBoundingbox();
         } else {

@@ -7,6 +7,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.core.config.Configurator;
 import vy.zero_helper.commands.CommandManager;
+import vy.zero_helper.dragonSimulation.BedTimeSolver;
 import vy.zero_helper.dragonSimulation.DragonSimulation;
 
 public class ZeroHelper implements ModInitializer {
@@ -18,6 +19,7 @@ public class ZeroHelper implements ModInitializer {
 	public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
 	public static CommandManager COMMAND_MANAGER;
 	public static DragonSimulation dragonSimulation;
+	public static BedTimeSolver bedTimeSolver;
 
 	@Override
 	public void onInitialize() {

@@ -38,41 +38,55 @@ public abstract class EnderDragonMixin extends Entity {
     @Inject(method = "aiStep", at = @At("RETURN"))
     private void onAiStep(CallbackInfo ci) {
         EnderDragon dragon = (EnderDragon) (Object) this;
-        if (ZeroHelper.dragonSimulation == null) return;
         if (!(dragon.level instanceof ServerLevel)) return;
-        int initialTick = ZeroHelper.dragonSimulation.initialTick;
-        int length = ZeroHelper.dragonSimulation.positions.size();
         int currentTick = dragon.level.getServer().getTickCount();
-        System.out.println("Current tick: " + currentTick + ", Initial tick: " + initialTick + "length" + length);
-        if (currentTick <= initialTick || currentTick > initialTick + length) return;
-        Vec3 currentPos = dragon.position();
-        Vec3 predictedPos = ZeroHelper.dragonSimulation.positions.get(currentTick - initialTick - 1);
-        String message1 = "PPos: " + predictedPos.toString();
-        String message2 = "CPos: " + currentPos.toString();
-        ServerLevel serverLevel = (ServerLevel) dragon.level;
-        serverLevel.getServer().getPlayerList().broadcastMessage(new TextComponent(message1), ChatType.SYSTEM, Util.NIL_UUID);
-        serverLevel.getServer().getPlayerList().broadcastMessage(new TextComponent(message2), ChatType.SYSTEM, Util.NIL_UUID);
+        if (ZeroHelper.dragonSimulation != null) {
+            int initialTick = ZeroHelper.dragonSimulation.initialTick;
+            int length = ZeroHelper.dragonSimulation.positions.size();
+            System.out.println("Current tick: " + currentTick + ", Initial tick: " + initialTick + "length" + length);
+            if (currentTick <= initialTick || currentTick > initialTick + length) return;
+            Vec3 currentPos = dragon.position();
+            Vec3 predictedPos = ZeroHelper.dragonSimulation.positions.get(currentTick - initialTick - 1);
+            String message1 = "PPos: " + predictedPos.toString();
+            String message2 = "CPos: " + currentPos.toString();
+            ServerLevel serverLevel = (ServerLevel) dragon.level;
+            serverLevel.getServer().getPlayerList().broadcastMessage(new TextComponent(message1), ChatType.SYSTEM, Util.NIL_UUID);
+            serverLevel.getServer().getPlayerList().broadcastMessage(new TextComponent(message2), ChatType.SYSTEM, Util.NIL_UUID);
 
-        currentPos = dragon.getDeltaMovement();
-        predictedPos = ZeroHelper.dragonSimulation.velocities.get(currentTick - initialTick - 1);
-        message1 = "PVe: " + predictedPos.toString();
-        message2 = "CVe: " + currentPos.toString();
+            currentPos = dragon.getDeltaMovement();
+            predictedPos = ZeroHelper.dragonSimulation.velocities.get(currentTick - initialTick - 1);
+            message1 = "PVe: " + predictedPos.toString();
+            message2 = "CVe: " + currentPos.toString();
 //        serverLevel.getServer().getPlayerList().broadcastMessage(new TextComponent(message1), ChatType.SYSTEM, Util.NIL_UUID);
 //        serverLevel.getServer().getPlayerList().broadcastMessage(new TextComponent(message2), ChatType.SYSTEM, Util.NIL_UUID);
 
-        boolean[] walls = {dragon.checkWalls(dragon.head.getBoundingBox()), dragon.checkWalls(dragon.neck.getBoundingBox()), dragon.checkWalls(dragon.body.getBoundingBox())};
+            boolean[] walls = {dragon.checkWalls(dragon.head.getBoundingBox()), dragon.checkWalls(dragon.neck.getBoundingBox()), dragon.checkWalls(dragon.body.getBoundingBox())};
 
-        message1 = "PWalls: " + Arrays.toString(ZeroHelper.dragonSimulation.walls.get(currentTick - initialTick - 1));
-        message2 = "CWalls: " + Arrays.toString(walls);
+            message1 = "PWalls: " + Arrays.toString(ZeroHelper.dragonSimulation.walls.get(currentTick - initialTick - 1));
+            message2 = "CWalls: " + Arrays.toString(walls);
 //        serverLevel.getServer().getPlayerList().broadcastMessage(new TextComponent(message1), ChatType.SYSTEM, Util.NIL_UUID);
 //        serverLevel.getServer().getPlayerList().broadcastMessage(new TextComponent(message2), ChatType.SYSTEM, Util.NIL_UUID);
 
-        if (currentTick - initialTick - 1 == 3) {
-            BlockPos pos = new BlockPos((int)ZeroHelper.dragonSimulation.explosion.x, (int)ZeroHelper.dragonSimulation.explosion.y, (int)ZeroHelper.dragonSimulation.explosion.z);
-            BlockState state = dragon.level.getBlockState(pos);
-            System.out.println(getDeltaMovement());
-            Blocks.WHITE_BED.use(state, dragon.level, pos, null, null, null);
-            System.out.println(getDeltaMovement());
+            if (currentTick - initialTick - 1 == 3) {
+                BlockPos pos = new BlockPos((int) ZeroHelper.dragonSimulation.explosion.x, (int) ZeroHelper.dragonSimulation.explosion.y, (int) ZeroHelper.dragonSimulation.explosion.z);
+                BlockState state = dragon.level.getBlockState(pos);
+                System.out.println(getDeltaMovement());
+                Blocks.WHITE_BED.use(state, dragon.level, pos, null, null, null);
+                System.out.println(getDeltaMovement());
+            }
+        }
+
+        if(ZeroHelper.bedTimeSolver != null) {
+            int initialTick = ZeroHelper.bedTimeSolver.initialTick;
+            System.out.println("Found solver, optimal timing in " + (ZeroHelper.bedTimeSolver.optimalTiming - (currentTick - initialTick - 1)));
+            if (currentTick - initialTick - 1 == ZeroHelper.bedTimeSolver.optimalTiming) {
+                if (level.getBlockState(ZeroHelper.bedTimeSolver.basePos).is(Blocks.WHITE_BED))
+                    Blocks.WHITE_BED.use(level.getBlockState(ZeroHelper.bedTimeSolver.basePos), dragon.level, ZeroHelper.bedTimeSolver.basePos, null, null, null);
+                else {
+                    System.out.println("Bed is not in the expected position!");
+                    ZeroHelper.bedTimeSolver.optimalTiming++;
+                }
+            }
         }
     }
     @WrapMethod(method = "checkWalls")
