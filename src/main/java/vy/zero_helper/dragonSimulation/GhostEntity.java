@@ -50,9 +50,9 @@ public class GhostEntity {
 //    private Entity vehicle;
 //    public boolean forcedLoading;
     public LevelReader level;
-    public double xo;
-    public double yo;
-    public double zo;
+//    public double xo;
+//    public double yo;
+//    public double zo;
     private Vec3 position;
     private BlockPos blockPosition;
     private Vec3 deltaMovement;
@@ -74,9 +74,9 @@ public class GhostEntity {
 //    public float fallDistance;
 //    private float nextStep;
 //    private float nextFlap;
-    public double xOld;
-    public double yOld;
-    public double zOld;
+//    public double xOld;
+//    public double yOld;
+//    public double zOld;
 //    public float maxUpStep;
     public boolean noPhysics;
     //    public float pushthrough;
@@ -170,14 +170,14 @@ public class GhostEntity {
         this.yRot = entity.yRot;
         this.horizontalCollision = entity.horizontalCollision;
         this.verticalCollision = entity.verticalCollision;
-        this.xOld = entity.xOld;
-        this.yOld = entity.yOld;
-        this.zOld = entity.zOld;
+//        this.xOld = entity.xOld;
+//        this.yOld = entity.yOld;
+//        this.zOld = entity.zOld;
         this.noPhysics = entity.noPhysics;
         this.eyeHeight = entity.getEyeHeight();
-        this.xo = entity.xo;
-        this.yo = entity.yo;
-        this.zo = entity.yo;
+//        this.xo = entity.xo;
+//        this.yo = entity.yo;
+//        this.zo = entity.yo;
     }
 
     public EntityType<?> getType() {
@@ -264,13 +264,13 @@ public class GhostEntity {
             this.setLocationFromBoundingbox();
         } else {
 //            if (moverType == MoverType.PISTON) {
-////                vec3 = this.limitPistonMovement(vec3);
+//                vec3 = this.limitPistonMovement(vec3);
 //                if (vec3.equals(Vec3.ZERO)) {
 //                    return;
 //                }
 //            }
 //
-////            this.level.getProfiler().push("move");
+//            this.level.getProfiler().push("move");
 //            if (this.stuckSpeedMultiplier.lengthSqr() > 1.0E-7) {
 //                vec3 = vec3.multiply(this.stuckSpeedMultiplier);
 //                this.stuckSpeedMultiplier = Vec3.ZERO;

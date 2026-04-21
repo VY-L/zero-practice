@@ -8,6 +8,7 @@
     "EnderDragonPhaseManagerMixin",
     "ExampleMixin",
     "ExplosionMixin",
+    "MinecraftServerMixin",
     "ServerStartMixin"
   ],
   "injectors": {
@@ -15,5 +16,8 @@
   },
   "overwrites": {
     "requireAnnotations": true
-	}
+  },
+  "client": [
+    "HudMixin"
+  ]
 }

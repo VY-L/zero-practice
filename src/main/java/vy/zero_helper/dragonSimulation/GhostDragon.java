@@ -148,7 +148,8 @@ public class GhostDragon extends GhostMob {
             this.yRot = Mth.wrapDegrees(this.yRot);
             if (this.isNoAi()) {
                 this.flapTime = 0.5F;
-            } else {
+            } else
+            {
                 if (this.posPointer < 0) {
                     for (int i = 0; i < this.positions.length; ++i) {
                         this.positions[i][0] = this.yRot;
@@ -187,19 +188,19 @@ public class GhostDragon extends GhostMob {
 
                     Vec3 vec32 = dragonPhaseInstance.getFlyTargetLocation();
                     if (vec32 != null) {
-                        double e = vec32.x - this.getX();
-                        double j = vec32.y - this.getY();
-                        double k = vec32.z - this.getZ();
-                        double l = e * e + j * j + k * k;
+                        double dx = vec32.x - this.getX();
+                        double dy = vec32.y - this.getY();
+                        double dz = vec32.z - this.getZ();
+                        double l = dx * dx + dy * dy + dz * dz;
                         float m = dragonPhaseInstance.getFlySpeed();
-                        double n = Mth.sqrt(e * e + k * k);
-                        if (n > (double) 0.0F) {
-                            j = Mth.clamp(j / n, -m, m);
+                        double dxz = Mth.sqrt(dx * dx + dz * dz);
+                        if (dxz > (double) 0.0F) {
+                            dy = Mth.clamp(dy / dxz, -m, m);
                         }
 
-                        this.setDeltaMovement(this.getDeltaMovement().add(0.0F, j * 0.01, 0.0F));
+                        this.setDeltaMovement(this.getDeltaMovement().add(0.0F, dy * 0.01, 0.0F));
                         this.yRot = Mth.wrapDegrees(this.yRot);
-                        double o = Mth.clamp(Mth.wrapDegrees((double) 180.0F - Mth.atan2(e, k) * (double) (180F / (float) Math.PI) - (double) this.yRot), -50.0F, 50.0F);
+                        double o = Mth.clamp(Mth.wrapDegrees((double) 180.0F - Mth.atan2(dx, dz) * (double) (180F / (float) Math.PI) - (double) this.yRot), -50.0F, 50.0F);
                         Vec3 vec33 = vec32.subtract(this.getX(), this.getY(), this.getZ()).normalize();
                         Vec3 vec34 = (new Vec3(Mth.sin(this.yRot * ((float) Math.PI / 180F)), this.getDeltaMovement().y, -Mth.cos(this.yRot * ((float) Math.PI / 180F)))).normalize();
                         float p = Math.max(((float) vec34.dot(vec33) + 0.5F) / 1.5F, 0.0F);
@@ -282,14 +283,14 @@ public class GhostDragon extends GhostMob {
 //                }
             }
 
-            for (int ad = 0; ad < this.subEntities.length; ++ad) {
-                this.subEntities[ad].xo = vec3s[ad].x;
-                this.subEntities[ad].yo = vec3s[ad].y;
-                this.subEntities[ad].zo = vec3s[ad].z;
-                this.subEntities[ad].xOld = vec3s[ad].x;
-                this.subEntities[ad].yOld = vec3s[ad].y;
-                this.subEntities[ad].zOld = vec3s[ad].z;
-            }
+//            for (int ad = 0; ad < this.subEntities.length; ++ad) {
+//                this.subEntities[ad].xo = vec3s[ad].x;
+//                this.subEntities[ad].yo = vec3s[ad].y;
+//                this.subEntities[ad].zo = vec3s[ad].z;
+//                this.subEntities[ad].xOld = vec3s[ad].x;
+//                this.subEntities[ad].yOld = vec3s[ad].y;
+//                this.subEntities[ad].zOld = vec3s[ad].z;
+//            }
 
         }
     }

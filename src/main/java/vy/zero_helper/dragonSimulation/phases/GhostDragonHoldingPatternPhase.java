@@ -35,7 +35,7 @@ public class GhostDragonHoldingPatternPhase extends GhostDragonPhaseInstance{
 
     }
     private void findNewTarget() {
-        System.out.println("DRAGON FLIES, SIMULATION SHOULD END");
+//        System.out.println("DRAGON FLIES, SIMULATION SHOULD END");
         this.terminated = true;
     }
     public Vec3 getFlyTargetLocation() {

@@ -26,7 +26,8 @@ public abstract class GhostDragonPhaseInstance {
     }
     public float getFlySpeed() {
         return 0.6F;
-    }    public float getTurnSpeed() {
+    }
+    public float getTurnSpeed() {
         float f = Mth.sqrt(Entity.getHorizontalDistanceSqr(this.dragon.getDeltaMovement())) + 1.0F;
         float g = Math.min(f, 40.0F);
         return 0.7F / g / f;

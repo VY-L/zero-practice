@@ -32,7 +32,7 @@ public class GhostExplosion {
     public final double z;
     @Nullable
     private final Entity source;
-    private final float radius;
+    public final float radius;
 //    private final DamageSource damageSource;
     private final ExplosionDamageCalculator damageCalculator;
     private final List<BlockPos> toBlow = Lists.<BlockPos>newArrayList();
@@ -76,6 +76,7 @@ public class GhostExplosion {
         double f = 1.0 / ((aABB.maxZ - aABB.minZ) * 2.0 + 1.0);
         double g = (1.0 - Math.floor(1.0 / d) * d) / 2.0;
         double h = (1.0 - Math.floor(1.0 / f) * f) / 2.0;
+        System.out.println("g: " + g + "    h: " + h);
         if (!(d < 0.0) && !(e < 0.0) && !(f < 0.0)) {
             int i = 0;
             int j = 0;
@@ -84,6 +85,9 @@ public class GhostExplosion {
                 for (float l = 0.0F; l <= 1.0F; l = (float)(l + e)) {
                     for (float m = 0.0F; m <= 1.0F; m = (float)(m + f)) {
                         double n = Mth.lerp((double)k, aABB.minX, aABB.maxX);
+                        if(l == 0.0F && m == 0.0F) {
+//                            System.out.println("n:" + n+g);
+                        }
                         double o = Mth.lerp((double)l, aABB.minY, aABB.maxY);
                         double p = Mth.lerp((double)m, aABB.minZ, aABB.maxZ);
                         Vec3 vec32 = new Vec3(n + g, o, p + h);
@@ -189,7 +193,7 @@ public class GhostExplosion {
 //                            ad = ProtectionEnchantment.getExplosionKnockbackAfterDampener((GhostLivingEntity)entity, ac);
                             ad=ac;
                         }
-                        System.out.println("ad:" + ad + " x" + x + " y" + y + " z" + z);
+                        System.out.println("Ghost calculated ad:" + ad + " x" + x + " y" + y + " z" + z);
                         System.out.println(entity.getDeltaMovement());
                         entity.setDeltaMovement(entity.getDeltaMovement().add(x * ad, y * ad, z * ad));
                         System.out.println(entity.getDeltaMovement());
