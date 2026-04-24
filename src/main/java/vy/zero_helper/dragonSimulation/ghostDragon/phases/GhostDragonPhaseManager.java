@@ -1,13 +1,11 @@
-package vy.zero_helper.dragonSimulation.phases;
+package vy.zero_helper.dragonSimulation.ghostDragon.phases;
 
-import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.enderdragon.phases.DragonHoldingPatternPhase;
-import net.minecraft.world.entity.boss.enderdragon.phases.DragonPhaseInstance;
-import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import vy.zero_helper.dragonSimulation.GhostDragon;
+import vy.zero_helper.dragonSimulation.ghostDragon.GhostDragon;
 
+@Deprecated
 public class GhostDragonPhaseManager {
     private static final Logger LOGGER = LogManager.getLogger();
     private final GhostDragon dragon;

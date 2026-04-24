@@ -295,7 +295,7 @@ public class DragonState {
                 return (float) ((ac * ac + ac) / 2.0 * 7.0 * q + 1.0);
             }
         }
-        return 0.0F;
+        return -1.0F;
     }
 
     /**

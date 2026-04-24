@@ -1,19 +1,12 @@
-package vy.zero_helper.dragonSimulation.phases;
+package vy.zero_helper.dragonSimulation.ghostDragon.phases;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.enderdragon.phases.DragonHoldingPatternPhase;
-import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.EndPodiumFeature;
-import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
-import vy.zero_helper.dragonSimulation.GhostDragon;
+import vy.zero_helper.dragonSimulation.ghostDragon.GhostDragon;
 
+@Deprecated
 public class GhostDragonHoldingPatternPhase extends GhostDragonPhaseInstance{
     private static final TargetingConditions NEW_TARGET_TARGETING = (new TargetingConditions()).range((double)64.0F);
     private Path currentPath;

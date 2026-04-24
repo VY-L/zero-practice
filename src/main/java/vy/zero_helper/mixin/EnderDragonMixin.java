@@ -30,6 +30,7 @@ import net.minecraft.Util;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vy.zero_helper.ZeroHelper;
 import vy.zero_helper.dragonSimulation.DragonSimulation;
+import vy.zero_helper.dragonSimulation.RenderElements;
 
 import java.util.Arrays;
 
@@ -105,6 +106,7 @@ public abstract class EnderDragonMixin extends LivingEntity {
             if (!ZeroHelper.lowHeightPredictor.bedGone)
                 if(tick - ZeroHelper.lowHeightPredictor.initialTick < 80)
                     ZeroHelper.lowHeightPredictor.predictUpTo(tick + 40);
+        ZeroHelper.zeroTimingAnalyzer.tick(level.getGameTime());
     }
     @WrapMethod(method = "checkWalls")
     private boolean wrapCheckWalls(AABB aABB, Operation<Boolean> original) {
@@ -119,12 +121,21 @@ public abstract class EnderDragonMixin extends LivingEntity {
             long ticks = level.getGameTime();
             if(damageSource.isExplosion()){
                 if(hurtTime>0 && hurtTime < 10)
-                    ZeroHelper.noKBBedTicks.add(ticks);
-                else
-                    ZeroHelper.bedTicks.add(ticks);
+                    ZeroHelper.zeroTimingAnalyzer.renderElements.addDamageEvent(ticks, f);
+//                    ZeroHelper.noKBBedTicks.add(ticks);
+                else {
+                    ZeroHelper.zeroTimingAnalyzer.renderElements.addKBBed(ticks, 0, f);
+                    ZeroHelper.zeroTimingAnalyzer.onPushed(true, ticks);
+                }
             }
-            else
-                ZeroHelper.nonBedDamageTicks.add(ticks);
+            else {
+                ZeroHelper.zeroTimingAnalyzer.renderElements.addArrowHit(ticks, 0, f);
+                ZeroHelper.zeroTimingAnalyzer.onPushed(false, ticks);
+            }
         }
+    }
+    @Inject(method = "<init>", at = @At("TAIL"))
+    private void onInit(EntityType entityType, Level level, CallbackInfo ci) {
+        ZeroHelper.zeroTimingAnalyzer.newDragon((EnderDragon) (Object) this);
     }
 }

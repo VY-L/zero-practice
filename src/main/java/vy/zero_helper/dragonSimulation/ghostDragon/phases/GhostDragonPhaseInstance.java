@@ -1,13 +1,13 @@
-package vy.zero_helper.dragonSimulation.phases;
+package vy.zero_helper.dragonSimulation.ghostDragon.phases;
 
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import vy.zero_helper.dragonSimulation.GhostDragon;
+import vy.zero_helper.dragonSimulation.ghostDragon.GhostDragon;
 
+@Deprecated
 public abstract class GhostDragonPhaseInstance {
 
     public boolean terminated;

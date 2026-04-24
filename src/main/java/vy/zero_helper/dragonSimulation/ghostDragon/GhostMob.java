@@ -1,28 +1,10 @@
-package vy.zero_helper.dragonSimulation;
+package vy.zero_helper.dragonSimulation.ghostDragon;
 
-import com.google.common.collect.Maps;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.control.BodyRotationControl;
-import net.minecraft.world.entity.ai.control.JumpControl;
-import net.minecraft.world.entity.ai.control.LookControl;
-import net.minecraft.world.entity.ai.control.MoveControl;
-import net.minecraft.world.entity.ai.goal.GoalSelector;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.sensing.Sensing;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.Arrays;
-import java.util.Map;
-
+@Deprecated
 public class GhostMob extends GhostLivingEntity{
 //    private static final EntityDataAccessor<Byte> DATA_MOB_FLAGS_ID;
 //    public int ambientSoundTime;

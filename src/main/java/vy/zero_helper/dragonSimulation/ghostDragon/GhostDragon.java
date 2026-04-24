@@ -1,44 +1,26 @@
-package vy.zero_helper.dragonSimulation;
+package vy.zero_helper.dragonSimulation.ghostDragon;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.EntityDamageSource;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.targeting.TargetingConditions;
-import net.minecraft.world.entity.boss.EnderDragonPart;
-import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.enderdragon.phases.DragonHoldingPatternPhase;
-import net.minecraft.world.entity.boss.enderdragon.phases.DragonPhaseInstance;
-import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
-import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhaseManager;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.dimension.end.EndDragonFight;
 import net.minecraft.world.level.material.Material;
-import net.minecraft.world.level.pathfinder.BinaryHeap;
-import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.jetbrains.annotations.Nullable;
-import vy.zero_helper.dragonSimulation.phases.GhostDragonPhaseInstance;
-import vy.zero_helper.dragonSimulation.phases.GhostDragonPhaseManager;
+import vy.zero_helper.dragonSimulation.ghostDragon.phases.GhostDragonPhaseInstance;
+import vy.zero_helper.dragonSimulation.ghostDragon.phases.GhostDragonPhaseManager;
 
-import java.util.List;
-
+@Deprecated
 public class GhostDragon extends GhostMob {
     private static final Logger LOGGER = LogManager.getLogger();
     //    public static final EntityDataAccessor<Integer> DATA_PHASE;
@@ -48,8 +30,8 @@ public class GhostDragon extends GhostMob {
     public final double[][] positions;
     public GhostDragonPart head = new GhostDragonPart(this, "head", 1.0F, 1.0F);
     private GhostDragonPart[] subEntities;
-    GhostDragonPart neck = new GhostDragonPart(this, "neck", 3.0F, 3.0F);
-    GhostDragonPart body = new GhostDragonPart(this, "body", 5.0F, 3.0F);
+    public GhostDragonPart neck = new GhostDragonPart(this, "neck", 3.0F, 3.0F);
+    public GhostDragonPart body = new GhostDragonPart(this, "body", 5.0F, 3.0F);
     GhostDragonPart tail1 = new GhostDragonPart(this, "tail", 2.0F, 2.0F);
     GhostDragonPart tail2 = new GhostDragonPart(this, "tail", 2.0F, 2.0F);
     GhostDragonPart tail3 = new GhostDragonPart(this, "tail", 2.0F, 2.0F);
@@ -328,7 +310,7 @@ public class GhostDragon extends GhostMob {
         return (float)Mth.wrapDegrees(d);
     }
 
-    boolean checkWalls(AABB aABB) {
+    public boolean checkWalls(AABB aABB) {
         int i = Mth.floor(aABB.minX);
         int j = Mth.floor(aABB.minY);
         int k = Mth.floor(aABB.minZ);

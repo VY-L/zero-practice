@@ -13,7 +13,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vy.zero_helper.ZeroHelper;
+import vy.zero_helper.ZeroHelperConfig;
 import vy.zero_helper.dragonSimulation.LowHeightPredictor;
+import vy.zero_helper.dragonSimulation.RenderElements;
+import vy.zero_helper.dragonSimulation.ZeroTimingAnalyzer;
 
 import java.util.HashMap;
 
@@ -32,96 +35,58 @@ public class HudMixin {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
 
-        drawLine(poseStack, 10, 10, 210, 10, 0xFFFFFFFF);
-        drawLine(poseStack, 10, 10, 10, 110, 0xFFFFFFFF);
-        drawLine(poseStack, 210, 110, 210, 10, 0xFFFFFFFF);
-        drawLine(poseStack, 210, 110, 10, 110, 0xFFFFFFFF);
+        ZeroHelperConfig config = ZeroHelper.zeroHelperConfig;
+        // horzontal axis
+        horizontalLine(poseStack, config.originX, config.originX + config.graphWidth(), config.originY + config.HAxisOffset, config.horizontalAxisColor);
+        // v axis
+        verticalLine(poseStack, config.originX + config.backwardsTicks*config.tickSize, config.originY, config.originY + config.graphHeight, config.verticalAxisColor);
 
-        drawLine(poseStack, 130, 110, 130, 10, 0xFFFFFFFF);
-        drawLine(poseStack, 210, 60, 10, 60, 0xFFFFFFFF);
-        if (Minecraft.getInstance().level != null) {
+        drawBox(poseStack, config.originX, config.originX + config.graphWidth(), config.originY, config.originY + config.graphHeight, config.frameColor);
+
+
+        if (Minecraft.getInstance().level != null && ZeroHelper.zeroTimingAnalyzer.renderElements != null) {
             long ticks = Minecraft.getInstance().level.getGameTime();
-//            if (ZeroHelper.lowHeightPredictor != null){
-//                long tick  = Minecraft.getInstance().level.getGameTime();
-////                if (!ZeroHelper.lowHeightPredictor.bedGone)
-////                    ZeroHelper.lowHeightPredictor.predictUpTo(tick + 40);
-////                HashMap<Long, Float> heights = ZeroHelper.lowHeightPredictor.heights;
-//                HashMap<Long, Float> heights = new HashMap<>(ZeroHelper.lowHeightPredictor.heights);
-//                int lastUsefulTick = -60;
-//                float lastHeight = 10000;
-//                for(int i = -60; i <= 40; i++) {
-//                    long ctick = tick + i;
-//                    if (heights.containsKey(ctick)) {
-//                        float h = heights.getOrDefault(ctick, 10000F);
-//                        // draw line
-//                        if (lastHeight != 10000) {
-//                            if (Mth.floor(h * 10) + 60 < 110) // only draw if next point is in the box
-//                                drawLine(poseStack, tickToPixel(lastUsefulTick), Mth.floor(-lastHeight * 10.0F) + 60, tickToPixel(i), Mth.floor(-h * 10) + 60, 0xFF00FF00);
-//                        }
-//                        lastHeight = h;
-//                        lastUsefulTick = i;
-//                    }
-//                }
-//            }
-//            if (ZeroHelper.lowHeightPredictor != null){
-            for(long bedTime:ZeroHelper.nonBedDamageTicks) {
-                if (bedTime < ticks && bedTime > ticks-60) {
-                    int x = Math.toIntExact(130 - (ticks - bedTime) * 2);
-                    GuiComponent.fill(poseStack, x, 10, x+2, 110, 0x80FF8888);
-                    GuiComponent.fill(poseStack, x+2, 10, x+22, 110, 0x40FF8888);
+            int tickRel = Math.toIntExact(ticks - ZeroHelper.zeroTimingAnalyzer.renderElements.initialTick);
+            for(RenderElements.ArrowHitEvent event : ZeroHelper.zeroTimingAnalyzer.renderElements.arrowHitEvents) {
+                if(event.tick > tickRel - config.backwardsTicks) {
+//                    int x = Math.toIntExact(config.getVerticalAxisX() - (ticks + event.tick) * config.tickSize);
+//                    GuiComponent.fill(poseStack, x, config., x+2, 110, 0x80FF8888);
+                    int x = tickToPixel(event.tick - tickRel);
+                    verticalLine(poseStack, x, config.originY, config.originY + config.graphHeight, config.nonBedDamageLineColor);
+                    GuiComponent.fill(poseStack, x+config.thickness, config.originY, x+config.thickness + 10*config.tickSize, config.originY + config.graphHeight, config.nonBedDamageCooldownColor);
                 }
             }
-            int tick  = (int)(Minecraft.getInstance().level.getGameTime() % 200) + 200;
-            int lastUsefulTick = -60;
-            float lastDamage=0;
-            for(int i = -60; i <= 40; i++) {
-                int ctick = (tick + i)%200;
-                if(ZeroHelper.damagesMarked[ctick])
-                {
-                    float h = ZeroHelper.damages[ctick];
-                    if (lastDamage > 1) {
-//                        if (Mth.floor(h * 10) + 60 < 110) // only draw if next point is in the box
-                        drawLine(poseStack, tickToPixel(lastUsefulTick), Mth.floor(-(lastDamage-30.0)*2) + 60, tickToPixel(i), Mth.floor(-(h-30.0)*2) + 60, 0xFFFFFF00);
+            RenderElements elements = ZeroHelper.zeroTimingAnalyzer.renderElements;
+            for(RenderElements.Curve curve : elements.damageCurves) {
+                int faintLevel = curve.getFaintLevel();
+                int color = config.damageColorFaint;
+                if(faintLevel == 0) color = config.damageColor;
+                else if(faintLevel == 1) color = config.damageColor1Faint;
+                if (curve.finalTick > tickRel - config.backwardsTicks) {
+                    for(int i = 0; i<curve.finalTick - curve.initialTick; i++) {
+                        int z = i + curve.initialTick - tickRel;
+                        drawLine(poseStack, tickToPixel(z), damageToY(curve.values[i]), tickToPixel(z+1), damageToY(curve.values[i+1]), color);
                     }
-                    lastDamage = h;
-                    lastUsefulTick = i;
                 }
             }
-            lastUsefulTick = -60;
-            float lastHeight = 10000;
-            for(int i = -60; i <= 40; i++) {
-                int ctick = (tick + i)%200;
-                if(ZeroHelper.heightsMarked[ctick])
-                {
-                    float h = ZeroHelper.heights[ctick];
-                    if (lastHeight < 10) {
-                        if (Mth.floor(h * 10) + 60 < 110) // only draw if next point is in the box
-                            drawLine(poseStack, tickToPixel(lastUsefulTick), Mth.floor(-lastHeight * 10.0F) + 60, tickToPixel(i), Mth.floor(-h * 10) + 60, 0xFF00FF00);
-                    }
-                    lastHeight = h;
-                    lastUsefulTick = i;
+            for(RenderElements.DamageEvent event : ZeroHelper.zeroTimingAnalyzer.renderElements.damageEvents) {
+                if(event.tick > tickRel - config.backwardsTicks) {
+                    int x = tickToPixel(event.tick - tickRel);
+                    GuiComponent.fill(poseStack, x, config.originY, x+ config.thickness, config.originY + config.graphHeight, config.nonKBBedColor);
                 }
             }
-            for(long bedTime:ZeroHelper.noKBBedTicks) {
-                if (bedTime < ticks && bedTime > ticks-60) {
-                    int x = Math.toIntExact(130 - (ticks - bedTime) * 2);
-                    GuiComponent.fill(poseStack, x, 10, x+2, 110, 0xF0CE8D68);
-                }
-            }
-            for(long bedTime:ZeroHelper.bedTicks) {
-                if (bedTime < ticks && bedTime > ticks-60) {
-                    int x = Math.toIntExact(130 - (ticks - bedTime) * 2);
-                    GuiComponent.fill(poseStack, x+2, 10, x, 110, 0xF0FF0000);
+            for(RenderElements.KBExplosionEvent event : ZeroHelper.zeroTimingAnalyzer.renderElements.kbExplosionEvents) {
+                if(event.tick > tickRel - config.backwardsTicks) {
+                    int x = tickToPixel(event.tick - tickRel);
+                    GuiComponent.fill(poseStack, x, config.originY, x+ config.thickness, config.originY + config.graphHeight, config.KBBedColor);
                 }
             }
         }
 
-        // center at 130, 60
-
         RenderSystem.enableTexture();
         poseStack.popPose();
     }
-    @Unique
+//    @Unique
 //    private void drawLine(PoseStack matrices,
 //                          float x1, float y1,
 //                          float x2, float y2,
@@ -142,12 +107,31 @@ public class HudMixin {
 //
 //        matrices.popPose();
 //    }
+    @Unique
+    private void verticalLine(PoseStack poseStack, int x, int y1, int y2, int color) {
+        GuiComponent.fill(poseStack, x, y1, x+ZeroHelper.zeroHelperConfig.thickness, y2+ZeroHelper.zeroHelperConfig.thickness, color);
+    }
+    @Unique
+    private void horizontalLine(PoseStack poseStack, int x1, int x2, int y, int color) {
+        GuiComponent.fill(poseStack, x1, y, x2+ZeroHelper.zeroHelperConfig.thickness, y+ZeroHelper.zeroHelperConfig.thickness, color);
+    }
+
+    @Unique
+    private void drawBox(PoseStack poseStack, int x1, int x2, int y1, int y2, int color) {
+
+        horizontalLine(poseStack, x1, x2, y1, color);
+        horizontalLine(poseStack, x1, x2, y2, color);
+
+        verticalLine(poseStack, x1, y1, y2, color);
+        verticalLine(poseStack, x2, y1, y2, color);
+    }
+    @Unique
     private void drawLine(PoseStack poseStack,
                           float x1, float y1,
                           float x2, float y2,
                           int color) {
 
-        int thickness = 2;
+        int thickness = 1;
 
         int steps = (int)Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
         if (steps <= 0) return;
@@ -162,6 +146,10 @@ public class HudMixin {
         }
     }
     private static int tickToPixel(int tick) {
-        return 130 + tick*2;
+        return ZeroHelper.zeroHelperConfig.getVerticalAxisX() + tick*ZeroHelper.zeroHelperConfig.tickSize;
+    }
+    private static int damageToY(float damage) {
+        ZeroHelperConfig config = ZeroHelper.zeroHelperConfig;
+        return Mth.floor(config.originY + config.HAxisOffset - (damage - 30)*2);
     }
 }

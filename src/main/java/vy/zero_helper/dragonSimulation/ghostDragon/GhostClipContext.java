@@ -1,7 +1,6 @@
-package vy.zero_helper.dragonSimulation;
+package vy.zero_helper.dragonSimulation.ghostDragon;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -10,12 +9,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import vy.zero_helper.dragonSimulation.DummyEntity;
 
 import java.util.function.Predicate;
 
+@Deprecated
 public class GhostClipContext extends ClipContext {
     private final Vec3 from;
     private final Vec3 to;

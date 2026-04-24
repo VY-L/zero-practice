@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -44,24 +45,13 @@ public class BedBlockMixin {
         Direction d = blockState.getValue(FACING);
         BlockPos pillowPos = blockPos.relative(d);
         BlockPos basePos = blockPos;
-
-        BlockState pillowState = serverLevel.getBlockState(pillowPos);
-        BlockState baseState = serverLevel.getBlockState(basePos);
-//        serverLevel.setBlock(basePos, Blocks.AIR.defaultBlockState(), 3);
-//        serverLevel.setBlock(pillowPos, Blocks.AIR.defaultBlockState(), 3);
-
-
-
-//        BedTimeSolver solver = new BedTimeSolver(serverLevel, dragon, blockPos, pillowPos, player);
 //
+//        BedTimeSolver solver = new BedTimeSolver(serverLevel, dragon, blockPos, pillowPos, player);
 //        solver.solve(60);
 //        ZeroHelper.bedTimeSolver = solver;
 
-
-//        serverLevel.setBlock(basePos, baseState, 3);
-//        serverLevel.setBlock(pillowPos, pillowState, 3);
-//        ctx.getSource().sendSuccess(new TextComponent("Created"), true);
         ZeroHelper.lowHeightPredictor = new LowHeightPredictor(serverLevel.getGameTime(), dragon, level, basePos, pillowPos);
+        ZeroHelper.zeroTimingAnalyzer.explosionPosition = new Vec3(pillowPos.getX() + 0.5, pillowPos.getY()+0.5, pillowPos.getZ() + 0.5);
     }
     @Inject(method = "use", at=@At("HEAD"))
     private void onUse(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult, CallbackInfoReturnable<InteractionResult> cir)

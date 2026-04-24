@@ -1,9 +1,7 @@
-package vy.zero_helper.dragonSimulation;
+package vy.zero_helper.dragonSimulation.ghostDragon;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.FlowingFluid;
@@ -15,6 +13,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.function.Predicate;
 
+@Deprecated
 public class GhostEntityCollisionContext implements CollisionContext {
     protected static final CollisionContext EMPTY = new EntityCollisionContext(false, -Double.MAX_VALUE, Items.AIR, fluid -> false) {
         @Override

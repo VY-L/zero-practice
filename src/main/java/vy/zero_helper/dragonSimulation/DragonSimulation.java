@@ -1,10 +1,10 @@
 package vy.zero_helper.dragonSimulation;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.phys.Vec3;
+import vy.zero_helper.dragonSimulation.ghostDragon.GhostDragon;
+import vy.zero_helper.dragonSimulation.ghostDragon.GhostExplosion;
 
 import java.util.ArrayList;
 
